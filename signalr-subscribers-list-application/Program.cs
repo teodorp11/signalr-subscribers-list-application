@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using signalr_subscribers_list_application.Data;
+using signalr_subscribers_list_application.Hubs;
 
 namespace signalr_subscribers_list_application;
 
@@ -19,6 +21,7 @@ public class Program
         builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
             .AddEntityFrameworkStores<ApplicationDbContext>();
         builder.Services.AddControllersWithViews();
+        builder.Services.AddSignalR();
 
         var app = builder.Build();
 
@@ -45,6 +48,7 @@ public class Program
             name: "default",
             pattern: "{controller=Home}/{action=Index}/{id?}");
         app.MapRazorPages();
+        app.MapHub<SubscribersListHub>("/hubs/subscribers-list");
 
         app.Run();
     }
