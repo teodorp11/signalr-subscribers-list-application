@@ -51,5 +51,10 @@ namespace signalr_subscribers_list_application.Hubs
                 await Groups.RemoveFromGroupAsync(Context.ConnectionId, channel);
             }
         }
+
+        public async Task TriggerChannelNotifications(string channel)
+        {
+            await Clients.Group(channel).SendAsync("triggerChannelNotifications", channel);
+        }
     }
 }
